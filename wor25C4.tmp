@@ -1,0 +1,97 @@
+[gd_scene load_steps=17 format=3 uid="uid://bwdmviqljeq2c"]
+
+[ext_resource type="Texture2D" uid="uid://ctobky1v5age4" path="res://Textures/asphalt_track_4k.blend/textures/asphalt_track_diff_4k.jpg" id="1_2y6rm"]
+[ext_resource type="Script" path="res://world.gd" id="1_qlxru"]
+[ext_resource type="Texture2D" uid="uid://55edac4vemnv" path="res://Textures/asphalt_track_4k.blend/textures/asphalt_track_nor_gl_4k.png" id="2_pqnqh"]
+[ext_resource type="Texture2D" uid="uid://b4mcrs4vnk2ph" path="res://Textures/corrugated_iron_02_4k.blend/textures/corrugated_iron_02_diff_4k.jpg" id="3_b7fp7"]
+[ext_resource type="Texture2D" uid="uid://csg6c7addihtt" path="res://Textures/corrugated_iron_02_4k.blend/textures/corrugated_iron_02_nor_gl_4k.png" id="4_pepql"]
+[ext_resource type="PackedScene" uid="uid://l8bb7bbtf04i" path="res://player_1.tscn" id="5_vy4w0"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2svw6"]
+sky_top_color = Color(0, 0.8, 1, 1)
+sky_horizon_color = Color(0.55, 0.74225, 0.78325, 1)
+ground_horizon_color = Color(0.55, 0.74225, 0.78325, 1)
+
+[sub_resource type="Sky" id="Sky_8ru4o"]
+sky_material = SubResource("ProceduralSkyMaterial_2svw6")
+
+[sub_resource type="Environment" id="Environment_w7hh4"]
+background_mode = 2
+sky = SubResource("Sky_8ru4o")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f86ht"]
+albedo_color = Color(0.605274, 0.605274, 0.605274, 1)
+albedo_texture = ExtResource("1_2y6rm")
+normal_enabled = true
+normal_scale = 5.0
+normal_texture = ExtResource("2_pqnqh")
+uv1_scale = Vector3(50, 50, 50)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_c8lcs"]
+size = Vector2(100, 100)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rtgye"]
+points = PackedVector3Array(-50, 0, -50, -50, 0, 50, 50, 0, -50, 50, 0, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t88r5"]
+albedo_color = Color(0.646029, 0.646029, 0.646029, 1)
+albedo_texture = ExtResource("3_b7fp7")
+normal_enabled = true
+normal_scale = 2.0
+normal_texture = ExtResource("4_pepql")
+uv1_scale = Vector3(100, 0.5, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_obr6j"]
+size = Vector3(100, 1, 0.2)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7udqh"]
+points = PackedVector3Array(50, 0.5, 0.1, 50, 0.5, -0.1, -50, 0.5, 0.1, 50, -0.5, 0.1, 50, -0.5, -0.1, -50, 0.5, -0.1, -50, -0.5, 0.1, -50, -0.5, -0.1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hl83x"]
+points = PackedVector3Array(50, 0.5, 0.1, 50, 0.5, -0.1, -50, 0.5, 0.1, 50, -0.5, 0.1, 50, -0.5, -0.1, -50, 0.5, -0.1, -50, -0.5, 0.1, -50, -0.5, -0.1)
+
+[node name="world" type="Node3D"]
+script = ExtResource("1_qlxru")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_w7hh4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+light_color = Color(0.902608, 0.819353, 0.634733, 1)
+shadow_enabled = true
+
+[node name="ground" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_f86ht")
+mesh = SubResource("PlaneMesh_c8lcs")
+metadata/_edit_lock_ = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="ground"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ground/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_rtgye")
+
+[node name="track_wall_left_1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_t88r5")
+mesh = SubResource("BoxMesh_obr6j")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="track_wall_left_1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="track_wall_left_1/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_7udqh")
+
+[node name="track_wall_right_1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 5, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_t88r5")
+mesh = SubResource("BoxMesh_obr6j")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="track_wall_right_1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="track_wall_right_1/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_hl83x")
+
+[node name="player_1" parent="." instance=ExtResource("5_vy4w0")]
+collision_layer = 2

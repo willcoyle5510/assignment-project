@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=3 uid="uid://l8bb7bbtf04i"]
+
+[ext_resource type="Script" path="res://player_1.gd" id="1_a20sf"]
+[ext_resource type="PackedScene" uid="uid://bqasd7ef58p3r" path="res://Models/race.glb" id="2_88f17"]
+[ext_resource type="Material" uid="uid://cf7yi8m5ym6g" path="res://Textures/car_material.tres" id="3_nwipl"]
+[ext_resource type="AudioStream" uid="uid://hargb53jtxal" path="res://Sound Effects/freesound_community-engine-47745.mp3" id="4_0gi6g"]
+[ext_resource type="AudioStream" uid="uid://c2u3wnb3x4ulh" path="res://Sound Effects/transcendedlifting-race-start-beeps-125125.mp3" id="6_eeiqk"]
+[ext_resource type="AudioStream" uid="uid://dkr53qyu5la7j" path="res://Sound Effects/car-crash-into-wall-light-smartsound-fx-1-00-14.mp3" id="7_jihnj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uqhfp"]
+size = Vector3(1.3, 0.8, 2.5)
+
+[node name="player_1" type="CharacterBody3D"]
+floor_snap_length = 0.5
+safe_margin = 0.1
+script = ExtResource("1_a20sf")
+
+[node name="race" parent="." instance=ExtResource("2_88f17")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+
+[node name="body" parent="race" index="0"]
+material_override = ExtResource("3_nwipl")
+
+[node name="wheel-front-left" parent="race" index="1"]
+material_override = ExtResource("3_nwipl")
+
+[node name="wheel-front-right" parent="race" index="2"]
+material_override = ExtResource("3_nwipl")
+
+[node name="wheel-back-left" parent="race" index="3"]
+material_override = ExtResource("3_nwipl")
+
+[node name="wheel-back-right" parent="race" index="4"]
+material_override = ExtResource("3_nwipl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_uqhfp")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.999999, 0, 0, 0, 0.999999, 0, 1, 1)
+spring_length = 1.5
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+transform = Transform3D(1, 0, 0, 0, 0.996195, 0.0871557, 0, -0.0871557, 0.996195, 0, 0, 0)
+current = true
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, -1.5, 0)
+
+[node name="engine_sound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_0gi6g")
+volume_db = -10.0
+
+[node name="countdown" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("6_eeiqk")
+
+[node name="wall_collision" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("7_jihnj")
+
+[editable path="race"]

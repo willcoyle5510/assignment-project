@@ -1,0 +1,102 @@
+[gd_scene load_steps=6 format=3 uid="uid://dbjtxxb1bi0lk"]
+
+[ext_resource type="Script" path="res://start.gd" id="1_wrf8t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7bpq"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbp1a"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ngno"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hu1pw"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[node name="start" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wrf8t")
+
+[node name="background_colour_start" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.190762, 0.190762, 0.190762, 1)
+
+[node name="title_start" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -500.0
+offset_top = 100.0
+offset_right = 500.0
+offset_bottom = 305.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 150
+text = "REDLINE GRIP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="start_menu" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 46.5
+offset_right = 200.0
+offset_bottom = 200.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="play_button_start" type="Button" parent="start_menu"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+theme_override_styles/hover = SubResource("StyleBoxFlat_p7bpq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wbp1a")
+text = "Play"
+
+[node name="quit_button_start" type="Button" parent="start_menu"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+theme_override_styles/hover = SubResource("StyleBoxFlat_8ngno")
+theme_override_styles/normal = SubResource("StyleBoxFlat_hu1pw")
+text = "Quit"
+
+[node name="settings_button_start" type="Button" parent="start_menu"]
+custom_minimum_size = Vector2(400, 50)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/hover = SubResource("StyleBoxFlat_8ngno")
+theme_override_styles/normal = SubResource("StyleBoxFlat_hu1pw")
+text = "Settings"
+
+[connection signal="pressed" from="start_menu/play_button_start" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="start_menu/quit_button_start" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="start_menu/settings_button_start" to="." method="_on_settings_button_start_pressed"]

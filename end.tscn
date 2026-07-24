@@ -1,0 +1,86 @@
+[gd_scene load_steps=4 format=3 uid="uid://dr3tf8fr6fq7v"]
+
+[ext_resource type="Script" path="res://end.gd" id="1_4utgp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eugxw"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jn46g"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="end" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4utgp")
+
+[node name="end_bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.192157, 0.192157, 0.192157, 1)
+
+[node name="title_end" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -296.5
+offset_top = 25.0
+offset_right = 296.5
+offset_bottom = 162.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "Redline Grip
+"
+
+[node name="end_menu" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -124.0
+offset_right = 200.0
+offset_bottom = 276.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="end_time" type="Label" parent="end_menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Time: 00:00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="restart_end" type="Button" parent="end_menu"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+theme_override_styles/hover = SubResource("StyleBoxFlat_eugxw")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jn46g")
+text = "Restart"
+
+[node name="menu_end" type="Button" parent="end_menu"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+theme_override_styles/hover = SubResource("StyleBoxFlat_eugxw")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jn46g")
+text = "Main Menu"
+
+[connection signal="pressed" from="end_menu/restart_end" to="." method="_on_restart_end_pressed"]
+[connection signal="pressed" from="end_menu/menu_end" to="." method="_on_menu_end_pressed"]

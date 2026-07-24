@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c88cuv37wd5d6"
+path="res://.godot/imported/select_008.ogg-9a3d157cfeb2164f80f8482a20d502f4.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sound Effects/select_008.ogg"
+dest_files=["res://.godot/imported/select_008.ogg-9a3d157cfeb2164f80f8482a20d502f4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

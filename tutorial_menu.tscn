@@ -1,0 +1,160 @@
+[gd_scene load_steps=4 format=3 uid="uid://cte873v4k7pr4"]
+
+[ext_resource type="Script" path="res://tutorial_menu.gd" id="1_hc3ih"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wlj74"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cg4ae"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[node name="tutorial_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hc3ih")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.192157, 0.192157, 0.192157, 1)
+
+[node name="title_tut" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -498.0
+offset_top = 25.0
+offset_right = 498.0
+offset_bottom = 162.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "Redline Grip Tutorial"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="tut_menu" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.5
+offset_top = -95.5
+offset_right = 82.5
+offset_bottom = 95.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="tut_submenu1" type="VBoxContainer" parent="tut_menu"]
+layout_mode = 2
+
+[node name="tut_w" type="Label" parent="tut_menu/tut_submenu1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 25
+text = "W - Forward
+"
+vertical_alignment = 1
+
+[node name="tut_s" type="Label" parent="tut_menu/tut_submenu1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 25
+text = "S - Backward
+"
+vertical_alignment = 1
+
+[node name="tut_a" type="Label" parent="tut_menu/tut_submenu1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 25
+text = "A - Left Turn
+"
+vertical_alignment = 1
+
+[node name="tut_d" type="Label" parent="tut_menu/tut_submenu1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 25
+text = "D - Right Turn
+"
+vertical_alignment = 1
+
+[node name="tut_esc" type="Label" parent="tut_menu/tut_submenu1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 25
+text = "ESC - Pause
+"
+vertical_alignment = 1
+
+[node name="tut_space" type="Label" parent="tut_menu/tut_submenu1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 25
+text = "Space: Special Ability
+"
+vertical_alignment = 1
+
+[node name="empty_space" type="VBoxContainer" parent="tut_menu"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="tut_submenu2" type="VBoxContainer" parent="tut_menu"]
+layout_mode = 2
+
+[node name="tut_space_explain" type="Label" parent="tut_menu/tut_submenu2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 25
+text = "Note: Special ability only
+works when car is on
+jump or speed boost pads:"
+vertical_alignment = 1
+
+[node name="yellow_example_color_tut" type="ColorRect" parent="tut_menu/tut_submenu2"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+color = Color(1, 0.678431, 0.2, 1)
+
+[node name="red_example_color_tut" type="ColorRect" parent="tut_menu/tut_submenu2"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+color = Color(1, 0.152941, 0.2, 1)
+
+[node name="continue_button_tut" type="Button" parent="."]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 126.0
+offset_right = 200.0
+offset_bottom = 226.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+theme_override_styles/hover = SubResource("StyleBoxFlat_wlj74")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cg4ae")
+text = "Continue"
+
+[connection signal="pressed" from="continue_button_tut" to="." method="_on_continue_button_tut_pressed"]

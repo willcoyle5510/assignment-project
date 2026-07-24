@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://l8bb7bbtf04i"]
+
+[ext_resource type="Script" path="res://player_1.gd" id="1_a20sf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uude4"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g7jin"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uqhfp"]
+size = Vector3(2, 1.5, 5)
+
+[node name="player_1" type="CharacterBody3D"]
+script = ExtResource("1_a20sf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 1.5, 0, 0, 0, 5, 0, 0.75, 0)
+material_override = SubResource("StandardMaterial3D_uude4")
+mesh = SubResource("BoxMesh_g7jin")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_uqhfp")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 1.5, 2.5)
+spring_length = 2.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+transform = Transform3D(1, 0, 0, 0, 0.996195, 0.0871557, 0, -0.0871557, 0.996195, 0, 0, 0)
+current = true

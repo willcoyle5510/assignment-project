@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dkr53qyu5la7j"
+path="res://.godot/imported/car-crash-into-wall-light-smartsound-fx-1-00-14.mp3-848b1c6c05b3b4e0cace4a1cf91e521c.mp3str"
+
+[deps]
+
+source_file="res://Sound Effects/car-crash-into-wall-light-smartsound-fx-1-00-14.mp3"
+dest_files=["res://.godot/imported/car-crash-into-wall-light-smartsound-fx-1-00-14.mp3-848b1c6c05b3b4e0cace4a1cf91e521c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
